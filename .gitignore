@@ -1,0 +1,12 @@
+# Sweep output — local data, not portfolio content
+signals/
+.last-sweep
+sweep.log
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# OS
+.DS_Store
