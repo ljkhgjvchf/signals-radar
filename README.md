@@ -1,3 +1,11 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/banner-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="docs/banner-light.svg">
+  <img alt="Signals Radar" src="docs/banner-light.svg">
+</picture>
+
+![License](https://img.shields.io/badge/license-MIT-0080FF) ![Cost](https://img.shields.io/badge/cost-%240%20to%20run-0080FF) ![Live](https://img.shields.io/badge/live-convertleads.pro-0080FF)
+
 # Signals Radar
 
 A free, keyless scraper that sweeps five corners of AI every other morning:
