@@ -1,22 +1,17 @@
-# signals-watchlist.yaml — what your radar watches.
+# signals-watchlist.yaml: what your radar watches.
 # Edit this, save, run the scraper. Every list is optional: delete the ones you
 # don't want. GitHub + Reddit + MCP run fine with everything below left as-is.
 #
 # Tuned for: AI marketing / AI automation (convertleads.pro focus).
 
-# ── X / Twitter ──────────────────────────────────────────────────────────────
-# Handle ONLY, no leading "@".  X is the one source that needs your own login —
-# it's OFF until you wire that in (see the README + scrape_x() in the script).
-# You can still list accounts now; they'll light up once X is connected.
-x_accounts:            # placeholders — swap in the accounts you actually follow
-  - AnthropicAI
-  - OpenAI
+# X / Twitter was removed: no free API, no public RSS, and the cookie
+# workaround risks your account for zero data. Four keyless sources remain.
 
 # ── YouTube ──────────────────────────────────────────────────────────────────
 # @handles, QUOTED (the "@" makes YAML unhappy unquoted). The scraper pulls each
 # channel's latest uploads and grabs the caption transcript when one exists.
 # Needs yt-dlp installed:  pip install yt-dlp
-youtube_channels:      # placeholders — swap in the channels you actually watch
+youtube_channels:      # placeholders: swap in the channels you actually watch
   - "@AnthropicAI"
   - "@ycombinator"
 
@@ -65,5 +60,4 @@ github_keywords:
 
 # ── How much to pull ─────────────────────────────────────────────────────────
 deep_read_top_n: 10           # top GitHub/Reddit items to fetch full text for (free)
-x_posts_per_account: 10       # recent posts per X account (once X is wired)
 youtube_latest_per_channel: 3 # latest uploads to check per channel

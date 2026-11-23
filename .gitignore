@@ -1,4 +1,4 @@
-# Sweep output — local data, not portfolio content
+# Sweep output: local data, not portfolio content
 signals/
 .last-sweep
 sweep.log

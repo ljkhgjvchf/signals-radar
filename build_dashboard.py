@@ -17,7 +17,7 @@ OUT = ROOT / "dashboard.html"
 def latest_signals() -> dict:
     days = sorted(SIGNALS_DIR.glob("*/signals.json"))
     if not days:
-        raise SystemExit("No signals/*/signals.json found — run research_signals.py first.")
+        raise SystemExit("No signals/*/signals.json found: run research_signals.py first.")
     return json.loads(days[-1].read_text(encoding="utf-8"))
 
 
@@ -193,7 +193,7 @@ TEMPLATE = """<!DOCTYPE html>
   <section id="radar" class="tab-panel active">
     <div class="kpis">
       <div class="kpi"><div class="num" data-count="__SIGNALS_COUNT__">0</div><div class="label">Signals captured</div></div>
-      <div class="kpi"><div class="num"><span data-count="__CHANNELS_GREEN__">0</span><span class="accent">/5</span></div><div class="label">Channels green</div></div>
+      <div class="kpi"><div class="num"><span data-count="__CHANNELS_GREEN__">0</span><span class="accent">/4</span></div><div class="label">Channels green</div></div>
       <div class="kpi"><div class="num accent" data-count="__LOUDEST_NUM__">0</div><div class="label">Loudest signal</div><div class="sub">__LOUDEST_WHAT__</div></div>
       <div class="kpi"><div class="num" data-count="__DEEP_READS__">0</div><div class="label">Deep reads</div></div>
     </div>
@@ -217,9 +217,9 @@ TEMPLATE = """<!DOCTYPE html>
     <div class="flow-row" id="flow-bottom"></div>
 
     <div class="pipeline-caption">
-      Every other morning this runs before you're up: five sources scraped, deduped, the top ten
+      Every other morning this runs before you're up: four sources scraped, deduped, the top ten
       read in full, saved as markdown + one <code>signals.json</code>, and rendered into this page
-      — <b>$0.00 per run, no API keys, no subscription.</b> The watchlist is one small file.
+      <b>$0.00 per run, no API keys, no subscription.</b> The watchlist is one small file.
     </div>
   </section>
 </main>
@@ -258,7 +258,7 @@ document.querySelectorAll('[data-count]').forEach(el => {
 });
 
 // Volume bars
-const CHANNEL_LABELS = { github: 'GitHub', reddit: 'Reddit', youtube: 'YouTube', mcp: 'MCP', x: 'X' };
+const CHANNEL_LABELS = { github: 'GitHub', reddit: 'Reddit', youtube: 'YouTube', mcp: 'MCP' };
 const CHANNEL_UNIT = { github: 'repos', reddit: 'posts', youtube: 'videos', mcp: 'servers', x: 'posts' };
 const volEl = document.getElementById('volume');
 const maxCount = Math.max(1, ...Object.values(DATA.channels).map(c => c.count));
@@ -344,7 +344,6 @@ function buildPipeline() {
     ['Reddit', 'source'],
     ['YouTube', 'source'],
     ['MCP', 'source'],
-    ['X · your login', 'source'],
   ];
   const bottom = [
     ['Dedup', 'local'],

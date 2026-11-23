@@ -17,13 +17,13 @@ Top to bottom:
 
 1. **KPI tiles** (four, animate: count up from 0 on load):
    - **Signals captured**: total items in the sweep.
-   - **Channels green**: how many of the five sources came back OK, as `N/5`.
+   - **Channels green**: how many of the four sources came back OK, as `N/4`.
    - **Loudest signal**: the single highest numeric `signal` in the sweep (the
-     top repo's stars-today, or the top X post's likes if you've wired X). Show
+     top repo's stars-today or the top video's views). Show
      the number; put what it was underneath.
    - **Deep reads**: how many items got their full text pulled and saved.
 
-2. **Sweep volume by channel**: one horizontal bar per source (X · YouTube ·
+2. **Sweep volume by channel**: one horizontal bar per source (YouTube ·
    GitHub · Reddit · MCP), width proportional to how many items it returned, the
    count on the right (`12 repos`, `20 posts`…). Bars grow from zero on load.
    This is the "which source is loud today, which is quiet/down" glance.
@@ -49,17 +49,16 @@ library). This is the tab that explains the whole thing in one picture, so it's
 worth making it clean. Two rows joined by a downward connector:
 
 ```
-[7:30am · every 2 days] → [Watchlist (yaml)] → [GitHub] → [Reddit] → [YouTube] → [MCP] → [X · your login]
+[7:30am · every 2 days] → [Watchlist (yaml)] → [GitHub] → [Reddit] → [YouTube] → [MCP]
                                                      │
 [Dedup] → [Deep read · top 10, full text] → [Notes + signals.json] → [Dashboard · this page]
 ```
 
 - Colour the nodes by role (a small legend up top): **external source (free)**,
-  **deep read**, **local step**, **output**. Mark the X node as the one that
-  needs a login.
+  **deep read**, **local step**, **output**.
 - Animate the nodes cascading in left → right on load / tab-switch.
 - **Caption underneath (the honest hero line, keep it):**
-  > Every other morning this runs before you're up: five sources scraped,
+  > Every other morning this runs before you're up: four sources scraped,
   > deduped, the top ten read in full, saved as markdown + one `signals.json`,
   > and rendered into this page. **$0.00 per run, no API keys, no subscription.**
   > The watchlist is one small file.
@@ -123,8 +122,7 @@ markdown notes (they're the human-readable archive of the same `full_text`).
     "github":  {"status": "ok",   "detail": "trending scraped", "count": 12},
     "reddit":  {"status": "ok",   "detail": "rss scraped",      "count": 20},
     "youtube": {"status": "ok",   "detail": "4 new videos",     "count": 4},
-    "mcp":     {"status": "ok",   "detail": "registry scraped", "count": 10},
-    "x":       {"status": "down", "detail": "X needs your own login, see README", "count": 0}
+    "mcp":     {"status": "ok",   "detail": "registry scraped", "count": 10}
   },
   "items": [
     {
@@ -147,11 +145,11 @@ markdown notes (they're the human-readable archive of the same `full_text`).
 
 Field notes:
 
-- `channels`: always the five sources. `status` is `"ok"` or `"down"`; a `down`
-  channel (X unconfigured, or a source that failed) should render greyed with its
+- `channels`: always the four sources. `status` is `"ok"` or `"down"`; a `down`
+  channel (a source that failed) should render greyed with its
   `detail` as the reason. `count` drives the volume bars.
-- `signal`: the numeric pull for ranking (GitHub stars-today; X likes). `0` for
-  Reddit / MCP / YouTube (they have no numeric score), rank those by their
+- `signal`: the numeric pull for ranking (GitHub stars-today; YouTube views). `0` for
+  Reddit / MCP (they have no numeric score), rank those by their
   order in the array, which is already the source's own ranking.
 - `signal_label`: the human string to print on the card.
 - `who`: short attribution for the chip (`owner/repo`, `@handle`, `r/sub`); may
@@ -163,4 +161,4 @@ Field notes:
 - `transcript_skipped`: `true` for a YouTube video with no captions; show a
   small "no transcript" hint if you like.
 
-Any missing or empty field should render as `—` and **never break the page**.
+Any missing or empty field should render as `-` and **never break the page**.
