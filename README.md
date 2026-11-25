@@ -4,7 +4,7 @@
   <img alt="Signals Radar" src="docs/banner-light.svg">
 </picture>
 
-![License](https://img.shields.io/badge/license-MIT-0080FF) ![Cost](https://img.shields.io/badge/cost-%240%20to%20run-0080FF) ![Live](https://img.shields.io/badge/live-convertleads.pro-0080FF)
+![License](https://img.shields.io/badge/license-MIT-0080FF) ![Cost](https://img.shields.io/badge/cost-%240%20to%20run-0080FF) ![Live](https://img.shields.io/badge/live-marketing.convertleads.xyz-0080FF)
 
 # Signals Radar
 
@@ -13,7 +13,7 @@ A free, keyless scraper that sweeps four corners of AI every other morning:
 dedupes, reads the top items in full, and renders a single self-contained
 `dashboard.html`. No server, no build step, no API keys, **$0 to run.**
 
-**Live example:** [convertleads.pro/tools/signals-radar-gitHub-reddit-youtube-x](https://convertleads.pro/tools/signals-radar-gitHub-reddit-youtube-x/)
+**Live example:** [marketing.convertleads.xyz/tools/signals-radar-gitHub-reddit-youtube-x](https://marketing.convertleads.xyz/tools/signals-radar-gitHub-reddit-youtube-x/)
 
 Built by [Nicola Da Dalto](https://convertleads.pro), AI marketing automation
 and growth systems.
