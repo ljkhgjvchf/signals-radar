@@ -68,7 +68,7 @@ thinking happens when *you* read this dashboard.
 
 ## Design rules
 
-Match **convertleads.pro** exactly, this page has to look like a native part
+Match **convertleads.xyz** exactly, this page has to look like a native part
 of the site, not an imported tool. Tokens below were measured directly off the
 live site (rendered computed styles, not guesses):
 

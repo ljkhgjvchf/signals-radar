@@ -15,7 +15,7 @@ dedupes, reads the top items in full, and renders a single self-contained
 
 **Live example:** [marketing.convertleads.xyz/tools/signals-radar-gitHub-reddit-youtube-x](https://marketing.convertleads.xyz/tools/signals-radar-gitHub-reddit-youtube-x/)
 
-Built by [Nicola Da Dalto](https://convertleads.pro), AI marketing automation
+Built by [Nicola Da Dalto](https://www.convertleads.xyz), AI marketing automation
 and growth systems.
 
 ## What it does

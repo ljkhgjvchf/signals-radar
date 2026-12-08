@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build dashboard.html from the newest signals/YYYY-MM-DD/signals.json.
 
-Styled to match convertleads.pro (see DASHBOARD-SPEC.md -> Design rules).
+Styled to match convertleads.xyz (see DASHBOARD-SPEC.md -> Design rules).
 Run after every sweep:  python3 build_dashboard.py
 """
 from __future__ import annotations
@@ -182,7 +182,7 @@ TEMPLATE = """<!DOCTYPE html>
 <body>
 
 <header class="topbar">
-  <div class="brand">Signals Radar <span>· convertleads.pro</span></div>
+  <div class="brand">Signals Radar <span>· convertleads.xyz</span></div>
   <div class="tabs">
     <button class="tab-btn active" data-tab="radar">Radar</button>
     <button class="tab-btn" data-tab="pipeline">Pipeline</button>
